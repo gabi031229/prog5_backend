@@ -1,0 +1,17 @@
+name: beadando-iatvy-1
+services:
+  postgres:
+    image: postgres:18-alpine
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    environment:
+      - TZ=Europe/Budapest
+      - POSTGRES_USER=course_manager
+      - POSTGRES_PASSWORD=Secret12345678
+      - POSTGRES_DB=course_db
+volumes:
+  pgdata:
+
